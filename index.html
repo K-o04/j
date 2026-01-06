@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Vishakha ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  height:100%;
+  background:#0a0a0f;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+/* SCREEN */
+.screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.screen.active{opacity:1;z-index:2}
+.screen.hidden{display:none}
+
+/* TEXT */
+.text{
+  font-size:clamp(1.2rem,4vw,1.6rem);
+  line-height:1.8;
+  max-width:700px;
+}
+
+.big{
+  font-size:clamp(3rem,8vw,4.8rem);
+  letter-spacing:.12em;
+  text-shadow:0 0 30px rgba(255,255,255,.6);
+}
+
+/* TAP */
+.tap{
+  position:fixed;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.75rem;
+  letter-spacing:.35em;
+  opacity:.6;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:.3}
+  50%{opacity:1}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-20px;
+  width:8px;
+  height:14px;
+  background:hsl(var(--h),100%,60%);
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <div class="text">This isn’t just a birthday website.</div>
+  <div class="tap">TAP</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="screen2">
+  <div class="text">
+    Some people don’t try to stand out.<br>
+    They just do.
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="screen3">
+  <div class="big">Vishakha</div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen hidden" id="screen4">
+  <div class="text">
+    Calm. Genuine. Rare.<br><br>
+    And today is about celebrating you.
+  </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen hidden" id="screen5">
+  <div class="big">Happy Birthday ✨</div>
+</div>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2023/10/03/audio_7b31b95f6b.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const screens = [
+  document.getElementById("screen1"),
+  document.getElementById("screen2"),
+  document.getElementById("screen3"),
+  document.getElementById("screen4"),
+  document.getElementById("screen5")
+];
+
+let current = 0;
+const music = document.getElementById("music");
+
+document.body.addEventListener("click", () => {
+  if (current < screens.length - 1) {
+    screens[current].classList.remove("active");
+    screens[current].classList.add("hidden");
+    current++;
+    screens[current].classList.remove("hidden");
+    screens[current].classList.add("active");
+  }
+
+  if (current === 1) {
+    music.volume = 0;
+    music.play();
+    let v = 0;
+    const fade = setInterval(() => {
+      v += 0.02;
+      music.volume = v;
+      if (v >= 0.6) clearInterval(fade);
+    }, 120);
+  }
+
+  if (current === screens.length - 1) {
+    startConfetti();
+  }
+});
+
+function startConfetti(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.animationDuration=3+Math.random()*3+"s";
+    c.style.setProperty("--h",Math.random()*360);
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
